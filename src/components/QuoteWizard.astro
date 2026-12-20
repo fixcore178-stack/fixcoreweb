@@ -49,6 +49,7 @@ const stepNames = ['Device', 'Problem', 'Details', 'Review'];
 
 		<fieldset class="step" data-step="2" hidden>
 			<legend><h3 tabindex="-1">What is going on with it?</h3></legend>
+            <a class="text-link" data-selected-phone href="/phones" hidden>Find your phone →</a>
 			<div class="opts">
 				{
 					problems.map((p) => (
@@ -809,6 +810,9 @@ const stepNames = ['Device', 'Problem', 'Details', 'Review'];
 		const problemOpts = Array.from(form.querySelectorAll<HTMLLabelElement>('.step[data-step="2"] .opt'));
 		const syncProblems = () => {
 			const dev = picked('device');
+            const selected = form.querySelector<HTMLAnchorElement>('[data-selected-phone]')!;
+            selected.hidden = dev !== 'phone';
+            selected.textContent = modelInput.value ? modelInput.value+' · Change phone' : 'Find your phone →';
 			problemOpts.forEach((o) => {
 				const only = o.dataset.devices;
 				const show = !only || only.split(' ').includes(dev);
@@ -918,7 +922,8 @@ const stepNames = ['Device', 'Problem', 'Details', 'Review'];
 			r.addEventListener('change', () => {
 				clearErrors();
 				// Picking something new invalidates how far ahead the user had reached
-				if (r.name === 'device' || r.name === 'problem') reached = Math.min(reached, step);
+				if (r.name === 'device') modelInput.value='';
+                if (r.name === 'device' || r.name === 'problem') reached = Math.min(reached, step);
 			});
 		});
 
@@ -986,6 +991,7 @@ const stepNames = ['Device', 'Problem', 'Details', 'Review'];
 			return !!input;
 		};
 		const hasDevice = pick('device', pd);
+        if(pd==='phone') modelInput.value=clean(params.get('model')||'',60);
 		pick('problem', pp);
 		syncProblems();
 		const hasProblem = !!picked('problem');

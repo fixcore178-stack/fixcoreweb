@@ -70,6 +70,7 @@ const schema = {
 					<span class="line" style="--i:0"><span>{service.title}</span></span>
 				</h1>
 				<p class="lead reveal" style="--d:2">{service.intro}</p>
+                {service.device==='phone' && <a class="text-link" href="/phones">Find your phone by brand or model →</a>}
 				<div class="cta-row reveal" style="--d:3">
 					<a class="btn btn-primary btn-lg" href={quote}>
 						Get a quote <Icon class="arrow" name="arrow" size={18} stroke={2.2} />
@@ -467,3 +468,4 @@ const schema = {
 	}
 
 	</style>
+

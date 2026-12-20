@@ -1,0 +1,72 @@
+---
+import Base from '../layouts/Base.astro';
+import { phones } from '../data/phones';
+---
+<Base title="Find your phone for repair in Trinidad | FixCore Tech" description="Search by brand or phone model and request a repair quote in Curepe. Confirm parts and prices with FixCore Tech.">
+<section class="top" data-hide-fab>
+ <div class="wrap">
+ <p class="eyebrow">Phone repairs / Curepe</p>
+ <h1>Find your phone</h1>
+ <p class="lead">Choose a model to start your quote. We’ll confirm parts and pricing with you.</p>
+ <label class="find"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+ <input type="search" aria-label="Search brands and phone models" placeholder="Try S21 Plus, iPhone 13 or Redmi" autocomplete="off" /></label>
+ <div class="catalog">
+ <nav aria-label="Phone brands">
+ <button aria-pressed="true" data-brand="">All brands</button>
+ {Object.keys(phones).map(b=><button aria-pressed="false" data-brand={b}>{b}</button>)}
+ </nav>
+ <div class="results">
+ <div class="info"><span role="status"></span><a href="/quote?device=phone">Model missing? Enter it manually →</a></div>
+ {Object.entries(phones).map(([brand,models])=><section data-group={brand}>
+ <h2>{brand}</h2><div class="models">
+ {models.map(model=><a aria-label={brand+' '+model} href={'/quote?device=phone&model='+encodeURIComponent(brand+' '+model)}>{model}<span aria-hidden="true">→</span></a>)}
+ </div></section>)}
+ </div></div></div>
+</section>
+</Base>
+<script>
+ const input=document.querySelector<HTMLInputElement>('.find input')!;
+ const groups=Array.from(document.querySelectorAll<HTMLElement>('[data-group]'));
+ const buttons=Array.from(document.querySelectorAll<HTMLButtonElement>('button[data-brand]'));
+ const status=document.querySelector('.info [role=status]')!;
+ const key=(s:string)=>s.toLowerCase().replaceAll('+','plus').replace(/[^a-z0-9]/g,'');
+ let brand='';
+ function filter(){
+   const terms=input.value.trim().split(/\s+/).map(key);
+   let count=0;
+   for(const group of groups){
+     let hits=0;
+     for(const link of group.querySelectorAll('a')){
+       const name=key(link.getAttribute('aria-label')!);
+       link.hidden=!!(brand && group.dataset.group!==brand)||!terms.every(t=>name.includes(t));
+       if(!link.hidden) hits++;
+     }
+     group.hidden=!hits;
+     count+=hits;
+   }
+   for(const b of buttons)b.setAttribute('aria-pressed',String(b.dataset.brand===brand));
+   status.textContent=count?count+' model'+(count===1?'':'s'):'No matches. Try a shorter name.';
+ }
+ buttons.forEach(b=>b.onclick=()=>{brand=b.dataset.brand!;input.value='';filter()});
+ input.oninput=filter;
+ input.value=new URLSearchParams(location.search).get('q')||'';
+ filter();
+</script>
+<style>
+:global([data-fab]){display:none!important}.wrap{padding-bottom:5rem}h1{font-size:clamp(2.2rem,5vw,4rem);margin:.6rem 0}.lead{margin:0}
+.find{display:flex;align-items:center;gap:.85rem;border-bottom:2px solid var(--color-accent);color:var(--color-accent);padding:1.1rem 0;margin:1.4rem 0 2rem}
+input{background:transparent;color:var(--color-ink);font:inherit;font-size:clamp(1rem,2vw,1.35rem);border:none;min-width:0;flex:1}
+.catalog{display:grid;grid-template-columns:185px 1fr;gap:3rem}
+nav{display:flex;flex-direction:column;gap:.18rem}
+button{font:inherit;cursor:pointer;text-align:left;color:var(--color-ink-2);background:none;border:none;padding:.6rem .9rem;white-space:nowrap;border-radius:5px}
+button[aria-pressed=true]{background:var(--color-accent);color:var(--color-on-accent);font-weight:650}
+.info,.models a{display:flex;align-items:center;justify-content:space-between;gap:.6rem}
+.info{flex-wrap:wrap;color:var(--color-muted);font-size:.93rem;padding:.6rem 0}
+.info a,.models span{color:var(--color-accent)}
+h2{font-size:1.45rem;margin:1.8rem 0 .5rem}
+.models{display:grid;grid-template-columns:repeat(3,1fr);column-gap:2rem}
+.models a{border-bottom:1px solid var(--color-rule-hi);padding:1rem 0;color:var(--color-ink);text-decoration:none}
+.models a:hover,button[aria-pressed=false]:hover{color:var(--color-accent)}
+[hidden]{display:none!important}
+@media(max-width:900px){.catalog{display:block}nav{flex-direction:row;overflow:auto;padding-bottom:.65rem}.models{grid-template-columns:repeat(2,1fr);gap:0 1rem;font-size:.93rem}.find{margin-bottom:1rem}}
+</style>
