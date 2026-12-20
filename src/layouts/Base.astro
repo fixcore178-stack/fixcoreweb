@@ -20,6 +20,15 @@ const props = Astro.props;
 <html lang="en" data-theme="dark">
 	<head>
 		<BaseHead {...props} />
+		<script is:inline>
+			if (location.hostname === 'fixcore.christech.lol') {
+				const tracker = document.createElement('script');
+				tracker.src = 'https://tracker.metricool.com/resources/be.js';
+				tracker.async = true;
+				tracker.onload = () => window.beTracker?.t({ hash: 'f6326601243d06c5820912e1af7076e7' });
+				document.head.appendChild(tracker);
+			}
+		</script>
 	</head>
 	<body>
 		<a class="skip" href="#main">Skip to content</a>
