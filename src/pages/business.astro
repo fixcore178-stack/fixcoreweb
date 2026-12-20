@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+
+import {WHATSAPP_NUMBER} from '../consts';
+const chat=(msg:string)=>'https://wa.me/'+WHATSAPP_NUMBER+'?text='+encodeURIComponent(msg);
+---
+<Base title="IT help for small businesses | FixCore Tech" description="A slow till PC, a laptop that keeps crashing or files to move to a new computer? Request a one-off assessment in Trinidad.">
+  <section class="top"><div class="wrap narrow">
+    <h1>IT help for small businesses</h1>
+    <p class="lead">A slow till PC, a laptop that keeps crashing or files to move to a new computer? Request a one-off assessment in Trinidad.</p>
+    <h2>What to include</h2><p>Tell us how many computers need attention, the symptoms, your area and when you can take the equipment offline. We’ll confirm scope, availability and cost before you book.</p><a class="btn btn-primary" href={chat("I need a business quote. Devices, issue, area and preferred time: ")}>Request a business quote</a>
+  </div></section>
+</Base>
+<style>
+.narrow{max-width:760px;padding-bottom:4rem;overflow-wrap:anywhere}
+p{line-height:1.7;margin:1.5rem 0;color:var(--color-ink-2)}
+h2{font-size:1.45rem}
+</style>

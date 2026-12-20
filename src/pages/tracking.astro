@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+
+import {WHATSAPP_NUMBER} from '../consts';
+const chat=(msg:string)=>'https://wa.me/'+WHATSAPP_NUMBER+'?text='+encodeURIComponent(msg);
+---
+<Base title="Check a repair | FixCore Tech" description="Online lookup is unavailable. Message FixCore from the number you used for the repair with your reference and device model.">
+  <section class="top"><div class="wrap narrow">
+    <h1>Check a repair</h1>
+    <p class="lead">Online lookup is unavailable. Message FixCore from the number you used for the repair with your reference and device model.</p>
+    <p>Ask for the current repair stage and expected collection time. Leave out passwords and device PINs.</p><a class="btn btn-primary" href={chat("Please check my repair. My reference and device model are ")}>Ask for an update</a>
+  </div></section>
+</Base>
+<style>
+.narrow{max-width:760px;padding-bottom:4rem;overflow-wrap:anywhere}
+p{line-height:1.7;margin:1.5rem 0;color:var(--color-ink-2)}
+h2{font-size:1.45rem}
+</style>

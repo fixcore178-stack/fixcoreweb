@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import Faq from '../components/Faq.astro';
+import {faqs} from '../data/faqs';
+---
+<Base title="Repair questions | FixCore Tech" description="Answers about quotes, drop-off, deposits and repairs in Curepe.">
+  <section class="top"><div class="wrap narrow">
+    <h1>Repair questions</h1>
+    <p class="lead">Answers about quotes, drop-off, deposits and repairs in Curepe.</p>
+    <Faq items={faqs}/>
+  </div></section>
+</Base>
+<style>
+.narrow{max-width:760px;padding-bottom:4rem;overflow-wrap:anywhere}
+p{line-height:1.7;margin:1.5rem 0;color:var(--color-ink-2)}
+h2{font-size:1.45rem}
+</style>

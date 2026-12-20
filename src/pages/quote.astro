@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+
+import QuoteWizard from '../components/QuoteWizard.astro';
+---
+<Base title="Get a repair quote | FixCore Tech" description="Tell us what happened. Review the details before sending your request on WhatsApp.">
+  <section class="top" data-hide-fab><div class="wrap narrow">
+    <h1>Get a repair quote</h1>
+    <p class="lead">Tell us what happened. Review the details before sending your request on WhatsApp.</p>
+    <p><a class="text-link" href="/pricing">Check starting prices in TT$ →</a></p><QuoteWizard/>
+  </div></section>
+</Base>
+<style>
+.narrow{max-width:760px;padding-bottom:4rem;overflow-wrap:anywhere}
+p{line-height:1.7;margin:1.5rem 0;color:var(--color-ink-2)}
+h2{font-size:1.45rem}
+</style>

@@ -640,3 +640,7 @@ html.lenis body {
 .motion-offscreen *, [data-motion='paused'] [data-motion-scene] * { animation-play-state: paused !important; }
 @media (prefers-reduced-motion:reduce) { [data-motion-scene] * { animation:none !important; } }
 
+
+
+/* Leave room for the fixed navigation on pages without a custom masthead. */
+:where(main > .top) { padding-top: clamp(7.5rem, 10vw, 9rem); }

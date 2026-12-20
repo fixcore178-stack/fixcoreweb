@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import {business} from '../data/site';
+import QuoteWizard from '../components/QuoteWizard.astro';
+---
+<Base title="Request a drop-off | FixCore Tech" description="Choose your device and include a preferred time in the details step. FixCore confirms appointments by WhatsApp.">
+  <section class="top" data-hide-fab><div class="wrap narrow">
+    <h1>Request a drop-off</h1>
+    <p class="lead">Choose your device and include a preferred time in the details step. FixCore confirms appointments by WhatsApp.</p>
+    <p>{business.hours.map(h=> <span>{h.days} · {h.time}<br/></span>)}</p><QuoteWizard/>
+  </div></section>
+</Base>
+<style>
+.narrow{max-width:760px;padding-bottom:4rem;overflow-wrap:anywhere}
+p{line-height:1.7;margin:1.5rem 0;color:var(--color-ink-2)}
+h2{font-size:1.45rem}
+</style>

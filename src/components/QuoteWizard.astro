@@ -72,10 +72,24 @@ const stepNames = ['Device', 'Problem', 'Details', 'Review'];
 		<div class="step" data-step="3" role="group" aria-labelledby="step3-title" hidden>
 			<h3 id="step3-title" class="legend" tabindex="-1">A few details</h3>
 			<div class="fields">
+                <div class="field">
+                  <label for="quality">Replacement part preference</label>
+                  <select id="quality" name="quality">
+                    <option value="">Recommend a suitable option</option>
+                    <option>Economy aftermarket</option><option>Premium aftermarket</option><option>Genuine manufacturer part, if verified</option>
+                  </select>
+                  <small>Economy usually costs less. Premium may offer a closer match in fit or performance. Genuine parts depend on verified availability. Ask about compatibility and coverage before choosing.</small>
+                </div>
+                <div class="field">
+                  <label for="visit">Preferred Curepe drop-off (optional)</label>
+                  <input id="visit" name="visit" maxlength="60" placeholder="e.g. Saturday at 11 am" />
+                  <small>Weekdays 5–10 pm · Weekends 9 am–10 pm. Wait for confirmation before travelling. Never include a PIN or password.</small>
+                </div>
 				<div class="field">
 					<label for="f-model"><span id="model-label">Make and model</span> <em id="model-opt">(helps us quote faster)</em></label>
-					<input id="f-model" name="model" type="text" maxlength="60" placeholder="e.g. iPhone 13, Dell Inspiron 15, PS5" aria-describedby="e-model" />
-					<p class="field-error" id="e-model" role="alert"></p>
+					<input id="f-model" name="model" list="makes" type="text" maxlength="60" placeholder="e.g. iPhone 13, Dell Inspiron 15, PS5" aria-describedby="e-model" />
+					<datalist id="makes">{'Apple Samsung Google Motorola Xiaomi Huawei Oppo Realme Infinix TECNO Dell HP Lenovo Acer Asus'.split(' ').map(make=><option value={make}/>)}</datalist>
+                    <p class="field-error" id="e-model" role="alert"></p>
 				</div>
 				<div class="field">
 					<label for="f-details">
@@ -97,7 +111,8 @@ const stepNames = ['Device', 'Problem', 'Details', 'Review'];
 
 		<div class="step" data-step="4" role="group" aria-labelledby="step4-title" hidden>
 			<h3 id="step4-title" class="legend" tabindex="-1">Review and send</h3>
-			<dl class="summary" data-summary></dl>
+			<p>Request a quote for parts, labour and turnaround. Your appointment is pending until confirmed. <a href="/terms">7-day fitted-part warranty</a></p>
+            <dl class="summary" data-summary></dl>
 			<div class="preview">
 				<p class="preview-label"><BrandIcon name="whatsapp" size={15} /> Your WhatsApp message</p>
 				<div class="msg" data-message></div>
@@ -130,6 +145,7 @@ const stepNames = ['Device', 'Problem', 'Details', 'Review'];
 </form>
 
 <style>
+.field small{display:block;color:var(--color-muted);line-height:1.5;margin-top:.5rem}.field select{min-width:0;max-width:100%;text-overflow:ellipsis}
 	.wizard {
 		padding: clamp(1.25rem, 3.5vw, 2.25rem);
 		background: color-mix(in srgb, var(--glass-solid) 55%, transparent);
@@ -402,6 +418,7 @@ const stepNames = ['Device', 'Problem', 'Details', 'Review'];
 		font-weight: 400;
 		color: var(--muted);
 	}
+	.field select,
 	.field input,
 	.field textarea {
 		display: block;
@@ -667,7 +684,9 @@ const stepNames = ['Device', 'Problem', 'Details', 'Review'];
 		const picked = (name: string) => form.querySelector<HTMLInputElement>(`input[name="${name}"]:checked`)?.value ?? '';
 
 		const values = () => ({
-			device: picked('device'),
+			quality: form.querySelector<HTMLSelectElement>('#quality')!.value,
+            visit: clean(form.querySelector<HTMLInputElement>('#visit')!.value,60),
+            device: picked('device'),
 			problem: picked('problem'),
 			model: clean(modelInput.value, 60),
 			details: clean(detailsInput.value, 400),
@@ -728,7 +747,10 @@ const stepNames = ['Device', 'Problem', 'Details', 'Review'];
 			}
 			lines.push(`*Problem:* ${problem?.phrase ?? ''}`);
 			if (v.details) lines.push(`*Details:* ${v.details}`);
-			if (v.name) lines.push(`*Name:* ${v.name}`);
+			if(v.quality) lines.push('*Parts:* '+v.quality);
+            if(v.visit) lines.push('*Requested drop-off:* '+v.visit);
+            lines.push('Please confirm parts and labour in TT$, availability, timing, warranty and how long the quote is valid.');
+            if (v.name) lines.push(`*Name:* ${v.name}`);
 			lines.push('', 'Thank you!');
 			return lines.join('\n');
 		};
@@ -752,7 +774,9 @@ const stepNames = ['Device', 'Problem', 'Details', 'Review'];
 			if (v.device !== 'other' && v.model) rows.push(['Make and model', v.model, 3]);
 			rows.push(['Problem', problem?.label ?? '', 2]);
 			if (v.details) rows.push(['Details', v.details, 3]);
-			if (v.name) rows.push(['Name', v.name, 3]);
+			if(v.quality) rows.push(['Parts',v.quality,3]);
+            if(v.visit) rows.push(['Drop-off request',v.visit,3]);
+            if (v.name) rows.push(['Name', v.name, 3]);
 
 			summary.replaceChildren(
 				...rows.map(([label, value, goto]) => {
@@ -973,3 +997,4 @@ const stepNames = ['Device', 'Problem', 'Details', 'Review'];
 		render('none');
 	}
 </script>
+
